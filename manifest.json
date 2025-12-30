@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Extensão de Chamados Rápidos",
+  "version": "1.0",
+  "description": "Adiciona botão para preencher chamados no Gallabox e envia para ERP",
+  "permissions": ["tabs", "storage", "activeTab", "identity"],
+  "host_permissions": [
+    "https://app.gallabox.com/conversations/*",
+    "https://erp.ecleticainformatica.com.br/software/html5.html",
+    "https://ecleticalancer.vercel.app/*"
+  ],
+  "oauth2": {
+    "client_id": "339403611376-005cef26f61ccc1a9ef635.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/userinfo.email"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.gallabox.com/conversations/*"],
+      "js": [
+        "engine.js",
+        "utils/dom.js",
+        "utils/cache.js",
+        "utils/validate.js",
+        "ui/renderer.js",
+        "ui/darkmode.js",
+        "ui/drag.js",
+        "actions/auth.js",
+        "actions/ticket.js",
+        "content_bootstrap.js"
+      ],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
